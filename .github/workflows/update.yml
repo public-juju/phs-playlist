@@ -37,7 +37,7 @@ jobs:
       - name: 웹앱 파일 모으기
         run: |
           mkdir _site
-          cp -r index.html songs.json covers manifest.webmanifest sw.js icon-*.png _site/
+          cp -r index.html songs.json covers manifest.webmanifest sw.js home-*.png _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

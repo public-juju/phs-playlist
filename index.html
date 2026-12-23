@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PHS Playlist"><title>PHS Playlist 🏡</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="home-180.png"><link rel="icon" href="home-192.png"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PHS Playlist"><title>PHS Playlist 🏡</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light;--bg:#fff;--card:#fff;--fg:#1f2420;--mut:#6b736d;--line:#e6eae7;--ac:#15803d}
 input,select{font-family:inherit}input:focus,select:focus{outline:2px solid var(--ac);outline-offset:-1px}
@@ -20,7 +20,7 @@ dialog button{border-color:var(--line);color:var(--mut)}dialog h2{margin:0;font-
 <div class="sub"><span id="total"></span> · <a href="https://music.youtube.com/playlist?list=PLCdV7pwhOhgo" target="_blank" rel="noopener">YouTube Music에서 열기</a></div>
 <div class="bar"><input id="q" type="search" placeholder="곡명·가수·앨범 검색" aria-label="검색">
 <select id="f" aria-label="가수 필터"></select>
-<select id="s" aria-label="정렬"><option value="az">가수명 오름차순</option><option value="za">가수명 내림차순</option><option value="c">추천곡 수 많은 순</option><option value="o">플레이리스트 순</option></select>
+<select id="s" aria-label="정렬"><option value="o">플레이리스트 순 ↑</option><option value="od">플레이리스트 순 ↓</option><option value="az">가수명 오름차순</option><option value="za">가수명 내림차순</option><option value="c">추천곡 수 많은 순</option></select>
 <div id="n" aria-live="polite"></div></div><ul id="l"></ul></main><dialog id="p" aria-labelledby="pt"><h2 id="pt"></h2><div class="a" id="pa"></div>
 <a id="g" target="_blank" rel="noopener">가사 보기 (네이버)</a><a id="k" target="_blank" rel="noopener">가사 해석 보기 (네이버)</a><a id="y" target="_blank" rel="noopener">YouTube Music에서 듣기</a><button id="x" type="button">닫기</button></dialog><script>
 let D=[];
@@ -32,7 +32,7 @@ $('g').href='https://search.naver.com/search.naver?query='+q+encodeURIComponent(
 $('x').onclick=()=>$('p').close();$('p').onclick=e=>{if(e.target===$('p'))$('p').close()};
 function draw(){const q=$('q').value.trim().toLowerCase(),f=$('f').value,s=$('s').value;
 let r=D.filter(x=>(!f||x.a===f)&&(x.t+' '+x.a+' '+x.al).toLowerCase().includes(q));
-if(s==='c')r.sort((x,y)=>count[y.a]-count[x.a]||c.compare(x.a,y.a)||x.i-y.i);else if(s!=='o')r.sort((x,y)=>(s==='az'?1:-1)*c.compare(x.a,y.a)||x.i-y.i);
+if(s==='c')r.sort((x,y)=>count[y.a]-count[x.a]||c.compare(x.a,y.a)||x.i-y.i);else if(s==='od')r.sort((x,y)=>y.i-x.i);else if(s!=='o')r.sort((x,y)=>(s==='az'?1:-1)*c.compare(x.a,y.a)||x.i-y.i);
 $('n').textContent=r.length?r.length+'곡 표시 · 왼쪽 숫자는 플레이리스트 순번':'검색 결과가 없어요';
 $('l').replaceChildren(...r.map(x=>{const li=document.createElement('li'),m=el('m','');const b=document.createElement('button');b.type='button';b.className='tt';b.textContent=x.t;b.onclick=()=>open_(x);m.append(b,el('a',s==='c'?x.a+' · '+count[x.a]+'곡':x.a));if(x.al)m.append(el('al',x.al));let v;if(x.c){v=document.createElement('img');v.className='cv';v.src=x.c;v.alt='';v.loading='lazy';v.width=v.height=52}else v=el('cv','♪');li.append(el('i',x.i),v,m,el('d',x.d));return li}))}
 ['q','f','s'].forEach(i=>$(i).addEventListener('input',draw));
