@@ -1,0 +1,48 @@
+name: 플레이리스트 업데이트
+on:
+  schedule:
+    - cron: "23 21 * * *"   # 매일 오전 6시 23분 (한국 시간)
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ytmusicapi==1.12.4 pillow
+      - name: 유튜브 뮤직에서 가져오기
+        id: fetch
+        continue-on-error: true
+        run: python scripts/update.py
+      - name: 변경 저장
+        if: steps.fetch.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add songs.json covers
+          git diff --cached --quiet || { git commit -m "플레이리스트 업데이트"; git push; }
+      - name: 웹앱 파일 모으기
+        run: |
+          mkdir _site
+          cp -r index.html songs.json covers manifest.webmanifest sw.js icon-*.png _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deploy
+      - name: 가져오기 실패 알림
+        if: steps.fetch.outcome == 'failure'
+        run: exit 1
